@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohit Suryawanshi — Data Analyst Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-dark: #1A5276;
+    --blue-mid:  #2471A3;
+    --blue-light:#EAF2FB;
+    --text:      #1A1A1A;
+    --text-sec:  #4A4A4A;
+    --text-mute: #717171;
+    --bg:        #FFFFFF;
+    --bg-sec:    #F7FAFD;
+    --border:    rgba(0,0,0,0.1);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg-sec); line-height: 1.7; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--blue-dark);
+    color: #fff;
+    padding: 4rem 2rem 3.5rem;
+    text-align: center;
+  }
+  .avatar {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--blue-mid);
+    border: 3px solid rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 600; color: #fff;
+    margin: 0 auto 1.25rem;
+  }
+  .hero h1 { font-size: 2rem; font-weight: 600; letter-spacing: 0.3px; margin-bottom: 0.4rem; }
+  .hero .subtitle { font-size: 1rem; opacity: 0.75; margin-bottom: 1.75rem; }
+  .hero-links { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .hero-links a {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 8px 18px; border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 13px; text-decoration: none;
+    background: rgba(255,255,255,0.08);
+    transition: background 0.15s;
+  }
+  .hero-links a:hover { background: rgba(255,255,255,0.2); }
+
+  /* ── NAV ── */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; gap: 4px;
+    padding: 0.6rem 1rem;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav a {
+    padding: 7px 20px; border-radius: 24px;
+    font-size: 13px; color: var(--text-mute);
+    text-decoration: none; font-weight: 500;
+    transition: all 0.15s;
+  }
+  nav a:hover { background: var(--blue-light); color: var(--blue-dark); }
+  nav a.active { background: var(--blue-dark); color: #fff; }
+
+  /* ── SECTIONS ── */
+  section { padding: 3rem 1.5rem; max-width: 760px; margin: 0 auto; }
+  .sec-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--blue-dark);
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--blue-dark); opacity: 0.2; }
+
+  /* ── ABOUT ── */
+  .about-text { font-size: 15px; line-height: 1.85; color: var(--text-sec); }
+  .about-text strong { color: var(--text); font-weight: 600; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .skill-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; }
+  .skill-card-label { font-size: 11px; font-weight: 600; color: var(--blue-dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 12px; padding: 3px 10px; border-radius: 12px; background: var(--blue-light); color: #0C447C; font-weight: 500; }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 1.1rem; }
+  .proj {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue-dark);
+    border-radius: var(--radius-lg);
+    padding: 1.35rem 1.4rem;
+  }
+  .proj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .proj-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .proj-title i { color: var(--blue-mid); margin-right: 7px; }
+  .proj-year { font-size: 12px; color: var(--text-mute); white-space: nowrap; padding-top: 2px; }
+  .proj-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+  .tool-badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; background: var(--blue-light); color: #0C447C; font-weight: 600; }
+  .proj-desc { font-size: 13.5px; color: var(--text-sec); line-height: 1.7; margin-bottom: 10px; }
+  .proj-bullets { list-style: none; margin-bottom: 12px; }
+  .proj-bullets li { font-size: 13px; color: var(--text-sec); padding: 3px 0 3px 18px; position: relative; line-height: 1.65; }
+  .proj-bullets li::before { content: '▸'; position: absolute; left: 0; top: 5px; color: var(--blue-mid); font-size: 11px; }
+  .proj-bullets li strong { color: var(--text); font-weight: 600; }
+  .proj-links { display: flex; gap: 8px; }
+  .proj-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; padding: 5px 14px; border-radius: 14px;
+    border: 1px solid var(--border); color: var(--text-sec);
+    text-decoration: none; background: var(--bg-sec); font-weight: 500;
+    transition: all 0.15s;
+  }
+  .proj-link:hover { border-color: var(--blue-dark); color: var(--blue-dark); background: var(--blue-light); }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-list { display: flex; flex-direction: column; gap: 8px; }
+  .cert-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-md); }
+  .cert-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-icon i { color: var(--blue-dark); font-size: 15px; }
+  .cert-name { font-size: 13.5px; font-weight: 500; color: var(--text); }
+  .cert-issuer { font-size: 12px; color: var(--text-mute); }
+  .cert-year { font-size: 12px; color: var(--text-mute); margin-left: auto; white-space: nowrap; }
+
+  /* ── CONTACT ── */
+  .contact-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .contact-row { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--border); }
+  .contact-row:last-child { border-bottom: none; }
+  .c-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .c-icon i { color: var(--blue-dark); font-size: 16px; }
+  .c-label { font-size: 11px; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.8px; }
+  .c-value { font-size: 14px; color: var(--text); }
+  .c-value a { color: var(--blue-mid); text-decoration: none; }
+  .c-value a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 2rem; font-size: 13px; color: var(--text-mute); border-top: 1px solid var(--border); background: #fff; margin-top: 2rem; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.5rem; }
+    nav a { padding: 6px 12px; font-size: 12px; }
+    section { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="avatar">MS</div>
+  <h1>Mohit Suryawanshi</h1>
+  <p class="subtitle">Data Analyst &nbsp;·&nbsp; Python &nbsp;&nbsp;SQL &nbsp;&nbsp;Power BI &nbsp;&nbsp;Machine Learning</p>
+  <div class="hero-links">
+    <a href="mailto:mohitsuryawansh.97@gmail.com"><i class="fa-solid fa-envelope"></i> mohitsuryawansh.97@gmail.com</a>
+    <a href="https://www.linkedin.com/in/mohit-suryawanshi-a4bb782a0" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    <a href="https://github.com/MohitSuryawanshi-97" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    <a href="tel:+917378616462"><i class="fa-solid fa-phone"></i> +91 73786 16462</a>
+    <a><i class="fa-solid fa-location-dot"></i> Pune, India</a>
+  </div>
+</div>
+
+<nav>
+  <a href="#about" class="active">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <div class="sec-label">About me</div>
+  <p class="about-text">
+    I'm a <strong>Data Analyst</strong> with a Master's in Computer Applications (MCA) from SRTM University, passionate about turning raw data into decisions that matter. I work across the full analytics stack — from writing SQL queries and cleaning messy datasets to building machine learning models and publishing Power BI dashboards that executives can act on.<br><br>
+    My projects span <strong>sales analytics, customer churn prediction, COVID-19 trend analysis,</strong> and <strong>HR attrition modeling</strong> — each built end-to-end with real datasets and quantified outcomes. I'm actively upskilling through Google, IBM, and Microsoft certifications and looking to join a team where data drives every decision.
+  </p>
+</section>
+
+<section id="skills">
+  <div class="sec-label">Technical skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-label">Languages</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">BI & Visualization</div>
+      <div class="tags">
+        <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Excel</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Databases</div>
+      <div class="tags">
+        <span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">Window Fns</span><span class="tag">CTEs</span><span class="tag">Subqueries</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-label">Tools</div>
+      <div class="tags">
+        <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">Google Colab</span><span class="tag">VS Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-label">Projects</div>
+  <div class="projects-list">
+
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-title"><i class="fa-solid fa-chart-bar"></i>Sales Performance Dashboard</div>
+        <div class="proj-year">2024</div>
+      </div>
+      <div class="proj-tools">
+        <span class="tool-badge">Python</span><span class="tool-badge">Power BI</span><span class="tool-badge">SQL</span><span class="tool-badge">DAX</span><span class="tool-badge">Power Query</span><span class="tool-badge">Excel</span>
+      </div>
+      <p class="proj-desc">End-to-end analysis of 9,994 Superstore sales records across 3 categories and 4 regions, with an interactive Power BI dashboard for executive decision-making.</p>
+      <ul class="proj-bullets">
+        <li>Identified top categories contributing <strong>62% of total revenue</strong></li>
+        <li>Reduced manual data prep time by <strong>~60%</strong> via Power Query automation</li>
+        <li>Revealed West region had a <strong>28% higher profit margin</strong> — actionable for sales strategy</li>
+        <li>Built 10+ DAX measures: YoY growth, running totals, profit margin %</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/MohitSuryawanshi-97" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-title"><i class="fa-solid fa-users"></i>Customer Churn Prediction</div>
+        <div class="proj-year">2024</div>
+      </div>
+      <div class="proj-tools">
+        <span class="tool-badge">Python</span><span class="tool-badge">Pandas</span><span class="tool-badge">Scikit-learn</span><span class="tool-badge">Seaborn</span><span class="tool-badge">Machine Learning</span>
+      </div>
+      <p class="proj-desc">ML pipeline on a 7,043-row telecom dataset to predict customer churn, comparing multiple classifiers and identifying the top business risk factors.</p>
+      <ul class="proj-bullets">
+        <li>Achieved <strong>82% accuracy</strong> and <strong>0.88 ROC-AUC</strong> with Random Forest</li>
+        <li>Reduced dimensionality by <strong>35%</strong> through feature engineering</li>
+        <li>Pinpointed top 5 churn drivers: contract type, tenure, monthly charges</li>
+        <li>Simulated <strong>~18% churn reduction</strong> via targeted retention strategy</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/MohitSuryawanshi-97" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-title"><i class="fa-solid fa-globe"></i>COVID-19 Global Trend Analysis</div>
+        <div class="proj-year">2024</div>
+      </div>
+      <div class="proj-tools">
+        <span class="tool-badge">Python</span><span class="tool-badge">Pandas</span><span class="tool-badge">Plotly</span><span class="tool-badge">Seaborn</span><span class="tool-badge">SciPy</span>
+      </div>
+      <p class="proj-desc">Time-series analysis of 200K+ WHO-style COVID-19 records across 5 countries (2020–2023), uncovering the statistical relationship between vaccination and case decline.</p>
+      <ul class="proj-bullets">
+        <li>Found strong negative correlation: vaccination vs new cases <strong>r = −0.74</strong></li>
+        <li>Built <strong>12+ interactive visualizations</strong>: choropleth maps, rolling averages, heatmaps</li>
+        <li>Mapped India's 4-year wave patterns via monthly heatmap analysis</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/MohitSuryawanshi-97" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+    <div class="proj">
+      <div class="proj-top">
+        <div class="proj-title"><i class="fa-solid fa-building"></i>HR Analytics — Employee Attrition</div>
+        <div class="proj-year">2024</div>
+      </div>
+      <div class="proj-tools">
+        <span class="tool-badge">Power BI</span><span class="tool-badge">Python</span><span class="tool-badge">SQL</span><span class="tool-badge">Scikit-learn</span><span class="tool-badge">DAX</span>
+      </div>
+      <p class="proj-desc">Executive-level HR dashboard on 1,470 employee records tracking attrition patterns, salary bands, satisfaction scores, and department headcount.</p>
+      <ul class="proj-bullets">
+        <li>Found <strong>2–4 year tenure band</strong> has 26% higher attrition — enabling focused HR intervention</li>
+        <li>Built <strong>9-panel Power BI dashboard</strong> with fully dynamic DAX measures</li>
+        <li>Random Forest model achieved <strong>81% accuracy</strong> predicting at-risk employees</li>
+        <li>Overtime flagged as top driver — OT employees churn <strong>2× more</strong></li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/MohitSuryawanshi-97" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="sec-label">Certifications</div>
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="cert-icon"><i class="fa-brands fa-google"></i></div>
+      <div>
+        <div class="cert-name">Google Data Analytics Professional Certificate</div>
+        <div class="cert-issuer">Google / Coursera</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon"><i class="fa-solid fa-database"></i></div>
+      <div>
+        <div class="cert-name">IBM Data Analyst Professional Certificate</div>
+        <div class="cert-issuer">IBM / Coursera</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon"><i class="fa-brands fa-python"></i></div>
+      <div>
+        <div class="cert-name">Python for Data Science and Machine Learning</div>
+        <div class="cert-issuer">Udemy</div>
+      </div>
+      <div class="cert-year">2023</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon"><i class="fa-solid fa-table"></i></div>
+      <div>
+        <div class="cert-name">SQL for Data Science</div>
+        <div class="cert-issuer">UC Davis / Coursera</div>
+      </div>
+      <div class="cert-year">2023</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon"><i class="fa-solid fa-chart-pie"></i></div>
+      <div>
+        <div class="cert-name">Power BI for Beginners to Advanced</div>
+        <div class="cert-issuer">Udemy</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-label">Contact</div>
+  <div class="contact-card">
+    <div class="contact-row">
+      <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+      <div><div class="c-label">Email</div><div class="c-value"><a href="mailto:mohitsuryawansh.97@gmail.com">mohitsuryawansh.97@gmail.com</a></div></div>
+    </div>
+    <div class="contact-row">
+      <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+      <div><div class="c-label">Phone</div><div class="c-value">+91 73786 16462</div></div>
+    </div>
+    <div class="contact-row">
+      <div class="c-icon"><i class="fa-brands fa-linkedin"></i></div>
+      <div><div class="c-label">LinkedIn</div><div class="c-value"><a href="https://www.linkedin.com/in/mohit-suryawanshi-a4bb782a0" target="_blank">mohit-suryawanshi-a4bb782a0</a></div></div>
+    </div>
+    <div class="contact-row">
+      <div class="c-icon"><i class="fa-brands fa-github"></i></div>
+      <div><div class="c-label">GitHub</div><div class="c-value"><a href="https://github.com/MohitSuryawanshi-97" target="_blank">github.com/MohitSuryawanshi-97</a></div></div>
+    </div>
+    <div class="contact-row">
+      <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <div><div class="c-label">Location</div><div class="c-value">Pune, Maharashtra, India</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built by Mohit Suryawanshi &nbsp;·&nbsp; Data Analyst &nbsp;·&nbsp; Pune, India
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
